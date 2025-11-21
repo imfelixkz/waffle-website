@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>waffle.hl</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CÀI ĐẶT CHUNG --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background-color: #151515;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 2. PHẦN TRÊN (TOP SECTION) --- */
+        .top-section {
+            background-color: #defaf6;
+            flex-grow: 1;
+            width: 100%;
+            position: relative;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            z-index: 1;
+        }
+
+        /* HEADER DẠNG VIÊN THUỐC - CO GỌN */
+        header {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            
+            width: auto;
+            padding: 12px 32px;
+            
+            background-color: #ffffff;
+            border-radius: 100px;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04); 
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px; /* Giảm nhẹ khoảng cách để đủ chỗ cho menu mới */
+        }
+
+        nav a.text-link {
+            text-decoration: none;
+            color: #0F0F0F;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: opacity 0.2s;
+            white-space: nowrap; /* Không cho chữ xuống dòng */
+        }
+
+        nav a.text-link:hover {
+            opacity: 0.6;
+        }
+
+        /* NÚT WORK WITH ME */
+        .btn-work {
+            text-decoration: none;
+            background-color: #99f8e5; 
+            color: #0e1217;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: transform 0.2s, background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-work:hover {
+            background-color: #7dfcdc;
+            transform: translateY(-1px);
+        }
+
+        /* ẢNH NHÂN VẬT */
+        .image-container {
+            position: absolute;
+            bottom: 0;
+            right: 15%; 
+            height: 85%;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .character-img {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+
+
+        /* --- 3. PHẦN DƯỚI (FOOTER) --- */
+        .bottom-section {
+            background-color: #151515;
+            height: 160px;
+            width: 100%;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+        .bottom-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* AVATAR NHỎ */
+        .avatar-small {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            background-color: #333;
+        }
+
+        .username {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .buttons-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-social {
+            text-decoration: none;
+            background-color: #262626;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-blue { background-color: #5865F2; }
+        
+        .btn-social:hover { opacity: 0.8; }
+
+        .divider {
+            height: 1px;
+            background-color: #333;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+            color: #888;
+            font-family: monospace;
+        }
+
+        .stat-number {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* MOBILE */
+        @media (max-width: 900px) {
+            header { 
+                width: 95%; 
+                flex-direction: column; 
+                gap: 15px; 
+                padding: 20px;
+                border-radius: 24px;
+            }
+            nav { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            .image-container { height: 50%; right: -10%; }
+            .bottom-section { height: auto; padding: 20px; }
+            .bottom-top-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .buttons-group { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-section">
+        <header>
+            <nav>
+                <a href="https://x.com/waffleweez" target="_blank" class="text-link">X</a>
+                <a href="https://discord.com/users/709359527782514750" target="_blank" class="text-link">Discord</a>
+                
+                <a href="#" class="text-link">Gallery</a>
+
+                <a href="https://discord.gg/PaSPRRudyV" target="_blank" class="text-link">Waffle's Cabal</a>
+
+                <a href="http://t.me/waffleweez" target="_blank" class="btn-work">Work With Me</a>
+            </nav>
+        </header>
+
+        <div class="image-container">
+            <img src="https://i.postimg.cc/Mpw1rSLM/nhan-vat.png" alt="Character" class="character-img">
+        </div>
+    </div>
+
+    <div class="bottom-section">
+        <div class="bottom-top-row">
+            <div class="profile-info">
+                <img src="https://i.postimg.cc/GhB1S4NX/09b3b280-6d74-4b63-b013-1a7c7e8b8b7e.jpg" class="avatar-small">
+                <span class="username">waffle.hl</span>
+            </div>
+
+            <div class="buttons-group">
+                <a href="https://x.com/waffleweez" target="_blank" class="btn-social">X Profile</a>
+                <a href="http://t.me/waffleweez" target="_blank" class="btn-social btn-blue">Telegram</a>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <span>Status</span>
+                <span class="stat-number">Online</span>
+            </div>
+            <div class="stat-item">
+                <span>Role</span>
+                <span class="stat-number">Shitposter</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
